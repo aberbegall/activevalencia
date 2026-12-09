@@ -61,3 +61,11 @@ python3 -m http.server 8080      # then open http://localhost:8080
 - **Business model:** a calendar of dated sessions with limited spots means she organises group sessions, not only
   recommends venues. That is closer to Model B (see step 5 above), so check the registration and insurance position
   with Turisme Comunitat Valenciana or a gestor before offering fixed sessions to the public.
+
+## Confirmation email with a cancel link
+
+The request form (`contact.html`) has a hidden `_autoresponse` field. FormSubmit emails that text to the guest's
+address, so every guest gets a confirmation with a link to `cancel.html`. The link is the full GitHub Pages address
+and is the same for every guest (FormSubmit cannot fill in the guest's activity or date). When the real domain is
+live, change the address in that field. The cancel form itself only sends a "CANCELLATION request" email when a
+guest submits it.
