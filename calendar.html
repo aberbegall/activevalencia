@@ -50,13 +50,14 @@
             <button type="button" class="btn btn-small btn-ghost" data-nav="1" aria-label="Next month">&rarr;</button>
           </div>
           <div id="cal-grid" class="cal-grid"></div>
-          <p class="legend"><span class="badge free">Free spots</span> <span class="badge last">Last spots</span> <span class="badge full">Full</span></p>
+          <div id="cal-month" class="month-agenda"></div>
+          <p class="legend"><span class="badge free">3+ spots free</span> <span class="badge last">Last spots</span> <span class="badge full">Full</span> <span class="legend-note">The stripe on each label shows the activity: <span class="dot padel"></span>padel <span class="dot tapas"></span>tapas <span class="dot wine"></span>wine.</span></p>
         </div>
         <div class="panel" id="cal-detail" aria-live="polite"></div>
       </div>
 
-      <h2 style="margin-top:3rem">Coming up</h2>
-      <div id="cal-upcoming" class="sessions"></div>
+      <h2 class="upcoming-block" style="margin-top:3rem">Coming up</h2>
+      <div id="cal-upcoming" class="sessions upcoming-block"></div>
 
       <p class="note" style="margin-top:2rem"><strong>Good to know:</strong> spots are updated by hand and can change. A request is not a booking: we confirm every place with you, and you book and pay as explained in <a href="how-it-works.html">how it works</a>.</p>
     </div>

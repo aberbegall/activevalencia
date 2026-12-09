@@ -5,11 +5,13 @@
 
   var EXPERIENCES = { padel: "Padel", tapas: "Tapas", wine: "Wine" };
   var LAST_SPOTS = 2;
+  var MAX_PILLS = 3;
   var state = { sessions: [], filter: "all", year: 0, month: 0, selected: "" };
 
   var els = {
     title: document.getElementById("cal-title"),
     grid: document.getElementById("cal-grid"),
+    month: document.getElementById("cal-month"),
     detail: document.getElementById("cal-detail"),
     upcoming: document.getElementById("cal-upcoming"),
     sample: document.getElementById("cal-sample"),
@@ -87,13 +89,39 @@
       cell.type = "button";
       cell.dataset.date = date;
       cell.setAttribute("aria-pressed", String(date === state.selected));
-      cell.setAttribute("aria-label", longDate(date) + ": " + (here.length ? here.length + (here.length === 1 ? " session" : " sessions") : "no sessions"));
+      cell.setAttribute("aria-label", longDate(date) + ": " + (here.length ? here.map(spokenSession).join(", ") : "no sessions"));
       cell.appendChild(el("span", "num", String(day)));
-      var dots = el("span", "dots");
-      here.forEach(function (s) { dots.appendChild(el("span", "dot " + s.experience + (s.free === 0 ? " dim" : ""))); });
-      cell.appendChild(dots);
+      here.slice(0, MAX_PILLS).forEach(function (s) { cell.appendChild(pill(s)); });
+      if (here.length > MAX_PILLS) cell.appendChild(el("span", "more-pills", "+" + (here.length - MAX_PILLS) + " more"));
       els.grid.appendChild(cell);
     }
+  }
+
+  function spokenSession(s) { return s.time + " " + s.title + ", " + EXPERIENCES[s.experience] + ", " + statusText(s); }
+
+  function pill(s) {
+    var p = el("span", "pill " + status(s) + " " + s.experience);
+    p.title = spokenSession(s);
+    p.appendChild(el("span", "lbl", EXPERIENCES[s.experience]));
+    p.appendChild(el("span", "cnt", s.free === 0 ? "Full" : s.free === 1 ? "1 left" : s.free + " free"));
+    return p;
+  }
+
+  function renderMonthAgenda() {
+    els.month.textContent = "";
+    var prefix = state.year + "-" + pad(state.month + 1) + "-";
+    var inMonth = visible().filter(function (s) { return s.date.indexOf(prefix) === 0; });
+    if (!inMonth.length) { els.month.appendChild(el("p", "", "No sessions this month for this filter.")); return; }
+    var currentDate = "", group = null;
+    inMonth.forEach(function (s) {
+      if (s.date !== currentDate) {
+        currentDate = s.date;
+        els.month.appendChild(el("h3", "agenda-day", longDate(s.date)));
+        group = el("div", "sessions");
+        els.month.appendChild(group);
+      }
+      group.appendChild(sessionCard(s, false));
+    });
   }
 
   function renderDetail() {
@@ -119,7 +147,7 @@
     next.forEach(function (s) { els.upcoming.appendChild(sessionCard(s, true)); });
   }
 
-  function render() { renderGrid(); renderDetail(); renderUpcoming(); }
+  function render() { renderGrid(); renderMonthAgenda(); renderDetail(); renderUpcoming(); }
 
   function select(date) {
     state.selected = date;
@@ -142,6 +170,7 @@
       var m = state.month + Number(nav.dataset.nav);
       state.year += Math.floor(m / 12); state.month = ((m % 12) + 12) % 12;
       renderGrid();
+      renderMonthAgenda();
     }
   });
 
