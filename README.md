@@ -18,6 +18,7 @@ python3 -m http.server 8080      # then open http://localhost:8080
 | `padel.html`, `tapas.html`, `wine.html` | One page per experience |
 | `how-it-works.html` | Who does what |
 | `calendar.html`, `assets/calendar.js` | Public availability calendar (counts only, no names) |
+| `tools/calculator.html` | Break-even calculator for planning. Not linked from the site menu, `noindex`, but public to anyone with the URL. Illustrative numbers only. |
 | `data/sessions.json` | The sessions the calendar shows. **Edit this file to update availability.** |
 | `contact.html` | Enquiry form |
 | `legal-notice.html`, `privacy.html` | **Draft templates**, must be reviewed before launch |

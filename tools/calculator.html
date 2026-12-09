@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ActiveValencia: break-even calculator</title>
+<style>
+  :root { --ink:#1f2933; --muted:#5b6770; --line:#e3d6bd; --bg:#fff8ee; --orange:#e8590c; --green:#17623a; --red:#8f2323; --amber:#8a5300; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width:1000px; margin:0 auto; padding:1.5rem 1rem 3rem; }
+  h1 { margin:.2rem 0 .3rem; font-size:1.7rem; }
+  h2 { font-size:1.1rem; margin:0 0 .8rem; }
+  p.sub { color:var(--muted); margin:0 0 1.2rem; }
+  .grid { display:grid; gap:1rem; grid-template-columns:1fr 1fr; }
+  @media (max-width:760px) { .grid { grid-template-columns:1fr; } }
+  .card { background:#fff; border-radius:14px; padding:1.1rem 1.2rem; box-shadow:0 4px 14px rgba(31,41,51,.1); }
+  label { display:grid; gap:.25rem; font-weight:600; font-size:.92rem; margin-bottom:.8rem; }
+  label small { font-weight:400; color:var(--muted); }
+  input[type=number], select { font:inherit; padding:.55rem .7rem; border:2px solid var(--line); border-radius:10px; width:100%; }
+  input[type=range] { width:100%; accent-color:var(--orange); }
+  .seg { display:flex; gap:.5rem; margin-bottom:1rem; }
+  .seg button { flex:1; font:inherit; font-weight:700; padding:.6rem; border-radius:10px; border:2px solid var(--line); background:#fff; cursor:pointer; }
+  .seg button[aria-pressed=true] { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .row { display:flex; justify-content:space-between; gap:1rem; padding:.45rem 0; border-bottom:1px dashed var(--line); }
+  .row:last-child { border-bottom:0; }
+  .row b { white-space:nowrap; }
+  .big { font-size:1.9rem; font-weight:800; margin:.2rem 0; }
+  .pos { color:var(--green); } .neg { color:var(--red); } .mid { color:var(--amber); }
+  table { width:100%; border-collapse:collapse; font-size:.95rem; }
+  th, td { text-align:right; padding:.45rem .5rem; border-bottom:1px solid var(--line); }
+  th:first-child, td:first-child { text-align:left; }
+  tr.now td { font-weight:800; background:#fff3e6; }
+  .note { font-size:.88rem; color:var(--muted); margin-top:1rem; }
+  .verdict { padding:.8rem 1rem; border-radius:10px; font-weight:700; margin-top:.8rem; }
+  .verdict.ok { background:#d9f2e1; color:var(--green); } .verdict.no { background:#f6d4d4; color:var(--red); } .verdict.maybe { background:#ffe8b8; color:var(--amber); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Break-even calculator</h1>
+  <p class="sub">Change the numbers to her real prices and costs. Defaults are the illustrative assumptions we used, not market data.</p>
+
+  <div class="seg" role="group" aria-label="Business model">
+    <button type="button" id="mA" aria-pressed="true">A: referral (partners sell, she earns commission)</button>
+    <button type="button" id="mB" aria-pressed="false">B: she sells and hosts</button>
+  </div>
+
+  <div class="grid">
+    <section class="card">
+      <h2>Her numbers</h2>
+      <label>Price per guest (€) <small>What one guest pays for the experience (VAT excluded).</small><input type="number" id="price" min="0" step="1"></label>
+      <label id="lblCommission">Commission (%) <small>Share of the price the partner pays her.</small><input type="number" id="commission" min="0" max="100" step="1"></label>
+      <label id="lblCost" hidden>Cost per guest to the venues (€) <small>What she pays the club, bar or winery per guest.</small><input type="number" id="cost" min="0" step="1"></label>
+      <label id="lblFees" hidden>Payment fees (%) <small>Card and platform fees on what she collects.</small><input type="number" id="fees" min="0" max="20" step="0.1"></label>
+      <label>Guests per month (before any demand change) <input type="number" id="guests" min="0" step="1"></label>
+      <label>Average guests per session <small>Used only to show how many sessions that is.</small><input type="number" id="perSession" min="1" step="1"></label>
+      <label>Fixed monthly costs (€) <small>Self-employed fee, gestor, insurance, domain, other.</small><input type="number" id="fixed" min="0" step="10"></label>
+      <label>Hours she works per month <input type="number" id="hours" min="1" step="1"></label>
+      <label>Income tax on profit (%) <small>Rough placeholder; a gestor should give the real figure.</small><input type="number" id="tax" min="0" max="60" step="1"></label>
+      <label>Target net per month (€) <input type="number" id="target" min="0" step="50"></label>
+    </section>
+
+    <section class="card">
+      <h2>Demand change</h2>
+      <label>Compared with the guests above: <b id="demandLabel">0%</b>
+        <input type="range" id="demand" min="-50" max="30" step="5" value="0">
+        <small>Use a negative value for the "visitors spend and travel less" scenario.</small></label>
+
+      <h2 style="margin-top:1.2rem">Result</h2>
+      <div class="big" id="net"></div>
+      <div class="row"><span>Guests used</span><b id="effGuests"></b></div>
+      <div class="row"><span>Margin per guest</span><b id="margin"></b></div>
+      <div class="row"><span>Gross margin</span><b id="gross"></b></div>
+      <div class="row"><span>Net after fixed costs (before income tax)</span><b id="netBefore"></b></div>
+      <div class="row"><span>Net after estimated income tax</span><b id="netAfter"></b></div>
+      <div class="row"><span>Effective pay per hour (before tax)</span><b id="hourly"></b></div>
+      <div id="verdict" class="verdict"></div>
+    </section>
+  </div>
+
+  <section class="card" style="margin-top:1rem">
+    <h2>What the target needs</h2>
+    <div class="row"><span>Guests per month to cover fixed costs (break-even)</span><b id="beGuests"></b></div>
+    <div class="row"><span>Guests per month to reach the target (before income tax)</span><b id="tgGuests"></b></div>
+    <div class="row"><span>Guests per month to reach the target (after income tax)</span><b id="tgGuestsTax"></b></div>
+    <div class="row"><span>That is about this many sessions a month</span><b id="tgSessions"></b></div>
+    <div class="row"><span>Compared with the guests she expects</span><b id="tgRatio"></b></div>
+  </section>
+
+  <section class="card" style="margin-top:1rem">
+    <h2>Same numbers at different demand levels</h2>
+    <table>
+      <thead><tr><th>Demand</th><th>Guests</th><th>Net before tax</th><th>Net after tax</th><th>Hourly</th></tr></thead>
+      <tbody id="scen"></tbody>
+    </table>
+    <p class="note">Amounts are treated as VAT-exclusive. Cancellations, no-shows, seasonality and the time spent on partners are not modelled.
+      It is a planning aid, not a forecast.</p>
+  </section>
+</main>
+
+<script>
+(function () {
+  var DEFAULTS = {
+    A: { price: 40, commission: 15, cost: 0, fees: 0, guests: 45, perSession: 4, fixed: 250, hours: 65, tax: 12, target: 1500 },
+    B: { price: 45, commission: 0, cost: 27, fees: 2, guests: 96, perSession: 8, fixed: 450, hours: 60, tax: 12, target: 1500 }
+  };
+  var ids = ["price", "commission", "cost", "fees", "guests", "perSession", "fixed", "hours", "tax", "target"];
+  var $ = function (id) { return document.getElementById(id); };
+  var model = "A";
+
+  function num(id) { var v = parseFloat($(id).value); return isFinite(v) && v >= 0 ? v : 0; }
+  function eur(x) { var r = Math.round(x); return (r < 0 ? "-" : "") + "€" + Math.abs(r).toLocaleString("en-GB"); }
+  function cls(x) { return x >= 1 ? "pos" : x > -50 ? "mid" : "neg"; }
+
+  function compute(guests, p) {
+    var margin = model === "A" ? p.price * p.commission / 100 : p.price - p.cost - p.price * p.fees / 100;
+    var gross = guests * margin;
+    var before = gross - p.fixed;
+    var after = before - Math.max(0, before) * p.tax / 100;
+    return { margin: margin, gross: gross, before: before, after: after, hourly: before / Math.max(1, p.hours) };
+  }
+
+  function update() {
+    var p = {}; ids.forEach(function (id) { p[id] = num(id); });
+    var demand = parseFloat($("demand").value);
+    $("demandLabel").textContent = (demand > 0 ? "+" : "") + demand + "%";
+    var eff = p.guests * (1 + demand / 100);
+    var r = compute(eff, p);
+
+    $("effGuests").textContent = Math.round(eff).toLocaleString("en-GB");
+    $("margin").textContent = eur(r.margin);
+    $("gross").textContent = eur(r.gross);
+    $("netBefore").textContent = eur(r.before);
+    $("netAfter").textContent = eur(r.after);
+    $("hourly").textContent = eur(r.hourly) + " / h";
+    var net = $("net"); net.textContent = eur(r.after) + " / month after tax"; net.className = "big " + cls(r.after);
+
+    var v = $("verdict");
+    if (r.after >= p.target) { v.className = "verdict ok"; v.textContent = "Meets the target of " + eur(p.target) + " net."; }
+    else if (r.after > 0) { v.className = "verdict maybe"; v.textContent = "Profitable, but " + eur(p.target - r.after) + " short of the " + eur(p.target) + " target."; }
+    else { v.className = "verdict no"; v.textContent = "Does not cover its costs at this level."; }
+
+    var m = r.margin;
+    var be = m > 0 ? p.fixed / m : Infinity;
+    var tg = m > 0 ? (p.target + p.fixed) / m : Infinity;
+    var tgTax = m > 0 ? (p.target / (1 - p.tax / 100) + p.fixed) / m : Infinity;
+    var f = function (x) { return isFinite(x) ? Math.ceil(x).toLocaleString("en-GB") : "n/a (no margin)"; };
+    $("beGuests").textContent = f(be);
+    $("tgGuests").textContent = f(tg);
+    $("tgGuestsTax").textContent = f(tgTax);
+    $("tgSessions").textContent = isFinite(tgTax) ? Math.ceil(tgTax / Math.max(1, p.perSession)).toLocaleString("en-GB") : "n/a";
+    $("tgRatio").textContent = isFinite(tgTax) && eff > 0 ? (tgTax / eff).toFixed(1) + "x the guests used above" : "n/a";
+
+    var rows = [-30, -20, -10, 0, 10].map(function (d) {
+      var g = p.guests * (1 + d / 100), c = compute(g, p);
+      return '<tr' + (d === demand ? ' class="now"' : '') + '><td>' + (d > 0 ? "+" : "") + d + '%</td><td>' + Math.round(g) +
+        '</td><td>' + eur(c.before) + '</td><td>' + eur(c.after) + '</td><td>' + eur(c.hourly) + '</td></tr>';
+    });
+    $("scen").innerHTML = rows.join("");
+  }
+
+  function setModel(m) {
+    model = m;
+    $("mA").setAttribute("aria-pressed", String(m === "A"));
+    $("mB").setAttribute("aria-pressed", String(m === "B"));
+    $("lblCommission").hidden = m !== "A";
+    $("lblCost").hidden = m !== "B";
+    $("lblFees").hidden = m !== "B";
+    ids.forEach(function (id) { $(id).value = DEFAULTS[m][id]; });
+    update();
+  }
+
+  $("mA").addEventListener("click", function () { setModel("A"); });
+  $("mB").addEventListener("click", function () { setModel("B"); });
+  ids.concat(["demand"]).forEach(function (id) { $(id).addEventListener("input", update); });
+  window.__calc = { setModel: setModel, update: update };
+  setModel("A");
+})();
+</script>
+</body>
+</html>
