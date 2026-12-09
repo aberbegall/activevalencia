@@ -29,9 +29,10 @@ python3 -m http.server 8080      # then open http://localhost:8080
 1. **Business details:** fill in every `[BRACKETED]` item in `legal-notice.html` and `privacy.html`, then have a gestor or
    lawyer review them. Remove the red "DRAFT" boxes.
 2. **Email:** `hello@activevalencia.com` is a placeholder. Search for it and replace it with the real address.
-3. **Contact form:** it currently opens the visitor's email app. To receive requests directly, create a free form
-   endpoint (for example Formspree), replace `YOUR_FORM_ID` in the `action` of the form in `contact.html`, and name the
-   service in `privacy.html`.
+3. **Contact form:** it posts to FormSubmit (formsubmit.co), which emails each request to the address in the form's
+   `action` in `contact.html`. FormSubmit asks the owner of that address to confirm it once, by email, on the first
+   request. The address is visible in the page source; to hide it, activate the form, then replace the address in the
+   `action` with the random alias FormSubmit emails you. Change the recipient by editing the `action` and `data-email`.
 4. **Real content:** replace the generic wording with the real partner clubs, bars and wineries, real photos, and the
    real duration and price information once the partners are agreed. Nothing on the site names a partner or a price yet.
 5. **Business model check:** the whole site says the visitor books and pays the venue directly and that the site takes no

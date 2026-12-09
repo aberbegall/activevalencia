@@ -38,47 +38,39 @@
     if (day && dateInput && /^\d{4}-\d{2}-\d{2}$/.test(day)) dateInput.value = day;
   }
 
-  // Enquiry form. While the form action still holds the YOUR_FORM_ID placeholder,
-  // it falls back to opening the visitor's email app with the message filled in.
+  // Enquiry form. It posts to the address in the form's "action" (a form-forwarding service that emails the
+  // request to the owner). It never opens the visitor's email app.
   var form = document.getElementById("enquiry");
   if (!form) return;
   var status = document.getElementById("form-status");
+  var button = form.querySelector("button[type=submit]");
   var email = form.getAttribute("data-email");
 
   form.addEventListener("submit", function (event) {
     event.preventDefault();
-    if (form.elements["company"].value) return; // honeypot
+    if (form.elements["company"].value) return; // honeypot: bots fill this in
     if (!form.checkValidity()) { form.reportValidity(); return; }
 
-    var data = new FormData(form);
-    var live = form.action.indexOf("YOUR_FORM_ID") === -1;
-
-    if (live) {
-      status.textContent = "Sending...";
-      fetch(form.action, { method: "POST", body: data, headers: { Accept: "application/json" } })
-        .then(function (r) {
-          if (!r.ok) throw new Error("bad status");
-          form.reset();
-          status.textContent = "Thanks! We will reply within one working day.";
-        })
-        .catch(function () {
-          status.textContent = "Something went wrong. Please email us at " + email + ".";
-        });
+    if (form.action.indexOf("YOUR_FORM_ID") !== -1) { // placeholder: no sending service connected yet
+      status.textContent = "Sending is not set up yet. Please email us at " + email + ".";
       return;
     }
 
-    var body = [
-      "Name: " + data.get("name"),
-      "Email: " + data.get("email"),
-      "Experience: " + data.get("experience"),
-      "Preferred date: " + (data.get("date") || "flexible"),
-      "Group size: " + (data.get("group") || "-"),
-      "",
-      data.get("message") || ""
-    ].join("\n");
-    location.href = "mailto:" + email +
-      "?subject=" + encodeURIComponent("Visit request: " + data.get("experience")) +
-      "&body=" + encodeURIComponent(body);
-    status.textContent = "Opening your email app...";
+    button.disabled = true;
+    status.textContent = "Sending...";
+    fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } })
+      .then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (body) {
+          if (!r.ok || body.success === false || body.success === "false") throw new Error("not sent");
+        });
+      })
+      .then(function () {
+        form.reset();
+        status.textContent = "Thanks! We got your request and will reply within one working day.";
+      })
+      .catch(function () {
+        status.textContent = "Sorry, that did not send. Please try again or email us at " + email + ".";
+      })
+      .then(function () { button.disabled = false; });
   });
 })();
