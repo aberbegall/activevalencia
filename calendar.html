@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Availability calendar | ActiveValencia</title>
+<meta name="description" content="See which padel, tapas and wine sessions in Valencia still have free spots, day by day.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap bar">
+  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Active<b>Valencia</b></a>
+  <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" class="nav" aria-label="Main">
+    <a href="padel.html">Padel</a><a href="tapas.html">Tapas</a><a href="wine.html">Wine</a><a href="calendar.html" aria-current="page">Calendar</a><a href="how-it-works.html">How it works</a><a class="btn btn-small" href="contact.html">Plan my visit</a>
+  </nav>
+</div></header>
+
+<main id="main">
+<section class="page-hero theme-padel">
+  <div class="bubble b1" aria-hidden="true"></div><div class="bubble b2" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow">What is on</p>
+    <h1>Availability calendar</h1>
+    <p class="lead">Pick a day to see which sessions still have free spots. We only show numbers, never names.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div id="cal-sample" class="note" hidden><strong>Sample data.</strong> These sessions are examples to show how the calendar will look. Real dates and spots will appear here once they are set up.</div>
+    <p id="cal-error" class="note" hidden>We could not load the calendar right now. Please <a href="contact.html">send us a request</a> and we will tell you what is available.</p>
+
+    <div id="calendar">
+      <div class="chips" role="group" aria-label="Filter by experience">
+        <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="chip padel" data-filter="padel" aria-pressed="false"><span class="dot padel"></span>Padel</button>
+        <button type="button" class="chip tapas" data-filter="tapas" aria-pressed="false"><span class="dot tapas"></span>Tapas</button>
+        <button type="button" class="chip wine" data-filter="wine" aria-pressed="false"><span class="dot wine"></span>Wine</button>
+      </div>
+
+      <div class="cal-layout">
+        <div class="panel cal-panel">
+          <div class="cal-head">
+            <button type="button" class="btn btn-small btn-ghost" data-nav="-1" aria-label="Previous month">&larr;</button>
+            <h2 id="cal-title" aria-live="polite">&nbsp;</h2>
+            <button type="button" class="btn btn-small btn-ghost" data-nav="1" aria-label="Next month">&rarr;</button>
+          </div>
+          <div id="cal-grid" class="cal-grid"></div>
+          <p class="legend"><span class="badge free">Free spots</span> <span class="badge last">Last spots</span> <span class="badge full">Full</span></p>
+        </div>
+        <div class="panel" id="cal-detail" aria-live="polite"></div>
+      </div>
+
+      <h2 style="margin-top:3rem">Coming up</h2>
+      <div id="cal-upcoming" class="sessions"></div>
+
+      <p class="note" style="margin-top:2rem"><strong>Good to know:</strong> spots are updated by hand and can change. A request is not a booking: we confirm every place with you, and you book and pay as explained in <a href="how-it-works.html">how it works</a>.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer"><div class="wrap">
+  <div class="foot-grid">
+    <div><p class="brand"><span class="brand-mark" aria-hidden="true"></span>Active<b>Valencia</b></p><p>Padel, tapas and wine experiences in Valencia, Spain.</p></div>
+    <div><h4>Experiences</h4><ul><li><a href="padel.html">Padel</a></li><li><a href="tapas.html">Tapas tour</a></li><li><a href="wine.html">Wine tasting</a></li></ul></div>
+    <div><h4>Info</h4><ul><li><a href="calendar.html">Calendar</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="contact.html">Contact</a></li><li><a href="legal-notice.html">Legal notice</a></li><li><a href="privacy.html">Privacy</a></li></ul></div>
+  </div>
+  <p class="fineprint">&copy; <span data-year>2026</span> ActiveValencia. Experiences are provided by independent partner venues, and you book and pay with them directly. We do not take payments on this site.</p>
+</div></footer>
+<script src="assets/site.js"></script>
+<script src="assets/calendar.js"></script>
+</body>
+</html>

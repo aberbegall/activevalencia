@@ -17,6 +17,8 @@ python3 -m http.server 8080      # then open http://localhost:8080
 | `index.html` | Home page |
 | `padel.html`, `tapas.html`, `wine.html` | One page per experience |
 | `how-it-works.html` | Who does what |
+| `calendar.html`, `assets/calendar.js` | Public availability calendar (counts only, no names) |
+| `data/sessions.json` | The sessions the calendar shows. **Edit this file to update availability.** |
 | `contact.html` | Enquiry form |
 | `legal-notice.html`, `privacy.html` | **Draft templates**, must be reviewed before launch |
 | `assets/style.css` | All the styling. Colours are the variables at the top. |
@@ -39,3 +41,20 @@ python3 -m http.server 8080      # then open http://localhost:8080
    Pages). The legal pages stay `noindex` on purpose.
 7. **Search:** every page currently has `<meta name="robots" content="noindex">` so the demo is not listed on Google. Remove it from all pages at launch, then add a `sitemap.xml` and `robots.txt` once the domain is final, and create a Google Business Profile.
 8. **Languages:** the site is English only. A Spanish version can be added as copies of the pages under `/es/`.
+
+## Updating the availability calendar
+
+`data/sessions.json` lists the sessions. One entry per session:
+
+```json
+{ "date": "2026-12-19", "time": "18:30", "experience": "padel", "title": "Social padel match", "capacity": 8, "booked": 5 }
+```
+
+- `experience` is `padel`, `tapas` or `wine`. Free spots are `capacity - booked`, shown as free (3 or more), last spots (1-2) or full.
+- Replace the sample `inDays` entries with real `date` values, and delete the `"sample": true` line, otherwise the page says it shows examples.
+- **The file is public.** Never put names or contact details in it: only counts.
+- Spots are updated by hand, so they can go stale. If two people request the last spot, whoever confirms first gets it.
+  An automatic count needs a booking tool (for example Cal.com, Bokun or Regiondo) or a Google Sheet feeding the page.
+- **Business model:** a calendar of dated sessions with limited spots means she organises group sessions, not only
+  recommends venues. That is closer to Model B (see step 5 above), so check the registration and insurance position
+  with Turisme Comunitat Valenciana or a gestor before offering fixed sessions to the public.

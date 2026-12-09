@@ -33,6 +33,9 @@
   if (select) {
     var wanted = new URLSearchParams(location.search).get("experience");
     if (wanted) select.value = wanted;
+    var day = new URLSearchParams(location.search).get("date");
+    var dateInput = document.querySelector("input[name=date]");
+    if (day && dateInput && /^\d{4}-\d{2}-\d{2}$/.test(day)) dateInput.value = day;
   }
 
   // Enquiry form. While the form action still holds the YOUR_FORM_ID placeholder,
