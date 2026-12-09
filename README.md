@@ -69,3 +69,9 @@ address, so every guest gets a confirmation with a link to `cancel.html`. The li
 and is the same for every guest (FormSubmit cannot fill in the guest's activity or date). When the real domain is
 live, change the address in that field. The cancel form itself only sends a "CANCELLATION request" email when a
 guest submits it.
+
+## How a request becomes a booking
+
+No activity is confirmed until the venue confirms it has room. The flow is: guest requests, ActiveValencia asks the venue,
+the venue confirms, ActiveValencia confirms to the guest, and the guest books and pays the venue. The calendar's spot
+counts are therefore indicative only. The site, the confirmation email and the calendar note all say this.

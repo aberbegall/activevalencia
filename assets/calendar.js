@@ -52,7 +52,7 @@
   }
 
   function requestLink(s) {
-    var a = el("a", "btn btn-small", s.free === 0 ? "Ask about a place" : "Request a spot");
+    var a = el("a", "btn btn-small", s.free === 0 ? "Ask about a place" : "Request this session");
     a.href = "contact.html?experience=" + encodeURIComponent(s.experience) + "&date=" + encodeURIComponent(s.date);
     return a;
   }
