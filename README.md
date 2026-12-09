@@ -21,6 +21,7 @@ python3 -m http.server 8080      # then open http://localhost:8080
 | `tools/calculator.html` | Break-even calculator for planning. Not linked from the site menu, `noindex`, but public to anyone with the URL. Illustrative numbers only. |
 | `data/sessions.json` | The sessions the calendar shows. **Edit this file to update availability.** |
 | `contact.html` | Enquiry form |
+| `cancel.html` | Cancellation / change form, emailed like the enquiry form. Link it in confirmation messages, pre-filled: `cancel.html?experience=padel&date=2026-12-20` |
 | `legal-notice.html`, `privacy.html` | **Draft templates**, must be reviewed before launch |
 | `assets/style.css` | All the styling. Colours are the variables at the top. |
 | `assets/site.js` | Menu, scroll effects and the enquiry form |

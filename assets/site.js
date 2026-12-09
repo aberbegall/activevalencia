@@ -38,39 +38,40 @@
     if (day && dateInput && /^\d{4}-\d{2}-\d{2}$/.test(day)) dateInput.value = day;
   }
 
-  // Enquiry form. It posts to the address in the form's "action" (a form-forwarding service that emails the
-  // request to the owner). It never opens the visitor's email app.
-  var form = document.getElementById("enquiry");
-  if (!form) return;
-  var status = document.getElementById("form-status");
-  var button = form.querySelector("button[type=submit]");
-  var email = form.getAttribute("data-email");
+  // Forms that email the owner (enquiry, cancellation). Each posts to the form's "action" (a form-forwarding
+  // service that emails the request to the owner). They never open the visitor's email app.
+  document.querySelectorAll("form.js-send").forEach(function (form) {
+    var status = form.querySelector(".status");
+    var button = form.querySelector("button[type=submit]");
+    var email = form.getAttribute("data-email");
+    var thanks = form.getAttribute("data-success") || "Thanks! We got your request and will reply within one working day.";
 
-  form.addEventListener("submit", function (event) {
-    event.preventDefault();
-    if (form.elements["company"].value) return; // honeypot: bots fill this in
-    if (!form.checkValidity()) { form.reportValidity(); return; }
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      if (form.elements["company"].value) return; // honeypot: bots fill this in
+      if (!form.checkValidity()) { form.reportValidity(); return; }
 
-    if (form.action.indexOf("YOUR_FORM_ID") !== -1) { // placeholder: no sending service connected yet
-      status.textContent = "Sending is not set up yet. Please email us at " + email + ".";
-      return;
-    }
+      if (form.action.indexOf("YOUR_FORM_ID") !== -1) { // placeholder: no sending service connected yet
+        status.textContent = "Sending is not set up yet. Please email us at " + email + ".";
+        return;
+      }
 
-    button.disabled = true;
-    status.textContent = "Sending...";
-    fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } })
-      .then(function (r) {
-        return r.json().catch(function () { return {}; }).then(function (body) {
-          if (!r.ok || body.success === false || body.success === "false") throw new Error("not sent");
-        });
-      })
-      .then(function () {
-        form.reset();
-        status.textContent = "Thanks! We got your request and will reply within one working day.";
-      })
-      .catch(function () {
-        status.textContent = "Sorry, that did not send. Please try again or email us at " + email + ".";
-      })
-      .then(function () { button.disabled = false; });
+      button.disabled = true;
+      status.textContent = "Sending...";
+      fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } })
+        .then(function (r) {
+          return r.json().catch(function () { return {}; }).then(function (body) {
+            if (!r.ok || body.success === false || body.success === "false") throw new Error("not sent");
+          });
+        })
+        .then(function () {
+          form.reset();
+          status.textContent = thanks;
+        })
+        .catch(function () {
+          status.textContent = "Sorry, that did not send. Please try again or email us at " + email + ".";
+        })
+        .then(function () { button.disabled = false; });
+    });
   });
 })();
