@@ -84,16 +84,16 @@ p { margin: 0 0 1em; }
 .page-hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); max-width: 20ch; }
 .page-hero .lead { color: rgba(255, 255, 255, .92); }
 .page-hero .eyebrow { color: rgba(255, 255, 255, .85); }
-.theme-bike { background: linear-gradient(150deg, #3f8f2f, #2e6f22 60%, #1f4d17); }
-.theme-bike .eyebrow { color: var(--ball); }
-.theme-tapas { background: linear-gradient(150deg, #f97316, #c2410c 70%); }
-.theme-tapas .eyebrow { color: #ffe08a; }
-.theme-tour { background: linear-gradient(150deg, #6d66f0, #4f46e5 55%, #2f2a9e); }
-.theme-tour .eyebrow { color: #dcd9ff; }
-.theme-horchata { background: linear-gradient(150deg, #d9a441, #b7791f 55%, #7a4f12); }
-.theme-horchata .eyebrow { color: #fff1c9; }
-.theme-art { background: linear-gradient(150deg, #d946ef, #c026d3 55%, #86198f); }
-.theme-art .eyebrow { color: #fbd5ff; }
+.theme-bike { background: linear-gradient(150deg, #357a27, #2e6f22 60%, #1f4d17); }
+.theme-bike .eyebrow { color: #e6f79a; }
+.theme-tapas { background: linear-gradient(150deg, #cf4f0a, #b43a0a 70%); }
+.theme-tapas .eyebrow { color: #fff0bf; }
+.theme-tour { background: linear-gradient(150deg, #5b54e6, #4f46e5 55%, #2f2a9e); }
+.theme-tour .eyebrow { color: #ebe9ff; }
+.theme-horchata { background: linear-gradient(150deg, #9a6112, #7f4d0e 55%, #5c370a); }
+.theme-horchata .eyebrow { color: #ffeebd; }
+.theme-art { background: linear-gradient(150deg, #a21caf, #86198f 55%, #5b0f66); }
+.theme-art .eyebrow { color: #ffe3ff; }
 .page-hero .bubble { position: absolute; border-radius: 50%; background: rgba(255, 255, 255, .09); }
 .page-hero .b1 { width: 340px; height: 340px; right: -80px; top: -90px; }
 .page-hero .b2 { width: 160px; height: 160px; right: 22%; bottom: -60px; }
