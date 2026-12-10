@@ -28,7 +28,7 @@
     items.forEach(function (el) { el.classList.add("in"); });
   }
 
-  // Pre-select the experience from ?experience=padel|tapas|wine
+  // Pre-select the experience from ?experience=bike|tapas|tour|horchata|art
   var select = document.getElementById("experience");
   if (select) {
     var wanted = new URLSearchParams(location.search).get("experience");

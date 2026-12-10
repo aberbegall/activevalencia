@@ -2,16 +2,20 @@
   "sample": true,
   "note": "Sample data. Replace it with real sessions and delete the line above, or the calendar will say it is showing examples. Use real dates ('date') instead of 'inDays'. 'free spots' is capacity minus booked. Never put names or personal details in this file: it is public.",
   "sessions": [
-    { "inDays": 2,  "time": "18:30", "experience": "padel", "title": "Social padel match",        "capacity": 8,  "booked": 5 },
+    { "inDays": 2,  "time": "18:30", "experience": "bike", "title": "Social bike ride",        "capacity": 8,  "booked": 5 },
     { "inDays": 2,  "time": "21:00", "experience": "tapas", "title": "Ruzafa tapas crawl",        "capacity": 10, "booked": 9 },
-    { "inDays": 4,  "time": "11:00", "experience": "wine",  "title": "City wine tasting",         "capacity": 12, "booked": 3 },
-    { "inDays": 5,  "time": "19:00", "experience": "padel", "title": "Beginners padel class",     "capacity": 8,  "booked": 8 },
+    { "inDays": 4,  "time": "11:00", "experience": "tour",  "title": "City centre walking tour",         "capacity": 12, "booked": 3 },
+    { "inDays": 5,  "time": "19:00", "experience": "bike", "title": "Beginners bike tour",     "capacity": 8,  "booked": 8 },
+    { "inDays": 3,  "time": "17:00", "experience": "horchata", "title": "Horchata and fartons in Alboraya", "capacity": 10, "booked": 2 },
     { "inDays": 5,  "time": "21:00", "experience": "tapas", "title": "El Carmen tapas night",     "capacity": 10, "booked": 4 },
-    { "inDays": 7,  "time": "10:30", "experience": "padel", "title": "Padel and tapas morning",   "capacity": 8,  "booked": 2 },
-    { "inDays": 9,  "time": "12:00", "experience": "wine",  "title": "Moscatel and Bobal tasting","capacity": 12, "booked": 11 },
-    { "inDays": 11, "time": "18:30", "experience": "padel", "title": "Social padel match",        "capacity": 8,  "booked": 0 },
+    { "inDays": 7,  "time": "10:30", "experience": "bike", "title": "Bike ride and tapas morning",   "capacity": 8,  "booked": 2 },
+    { "inDays": 9,  "time": "12:00", "experience": "tour",  "title": "Old town and market tour","capacity": 12, "booked": 11 },
+    { "inDays": 11, "time": "18:30", "experience": "bike", "title": "Social bike ride",        "capacity": 8,  "booked": 0 },
     { "inDays": 12, "time": "21:00", "experience": "tapas", "title": "Cabanyal seafront tapas",   "capacity": 10, "booked": 6 },
-    { "inDays": 16, "time": "18:30", "experience": "padel", "title": "Social padel match",        "capacity": 8,  "booked": 1 },
-    { "inDays": 19, "time": "11:00", "experience": "wine",  "title": "City wine tasting",         "capacity": 12, "booked": 0 }
+    { "inDays": 13, "time": "11:00", "experience": "art", "title": "El Carmen street art walk", "capacity": 10, "booked": 7 },
+    { "inDays": 15, "time": "17:30", "experience": "horchata", "title": "Horchata and fartons in Alboraya", "capacity": 10, "booked": 0 },
+    { "inDays": 16, "time": "18:30", "experience": "bike", "title": "Social bike ride",        "capacity": 8,  "booked": 1 },
+    { "inDays": 18, "time": "11:00", "experience": "art", "title": "Ruzafa street art walk", "capacity": 10, "booked": 10 },
+    { "inDays": 19, "time": "11:00", "experience": "tour",  "title": "City centre walking tour",         "capacity": 12, "booked": 0 }
   ]
 }

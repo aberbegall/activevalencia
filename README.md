@@ -1,6 +1,6 @@
 # ActiveValencia website
 
-A small static site (plain HTML, CSS and a little JavaScript) for activevalencia.com: padel, tapas and wine
+A small static site (plain HTML, CSS and a little JavaScript) for activevalencia.com: bike tours, tapas and city centre tours
 experiences in Valencia. No build step, no dependencies, no cookies, no analytics.
 
 ## Preview it
@@ -15,13 +15,13 @@ python3 -m http.server 8080      # then open http://localhost:8080
 | File | What it is |
 |---|---|
 | `index.html` | Home page |
-| `padel.html`, `tapas.html`, `wine.html` | One page per experience |
+| `bike-tour.html`, `tapas.html`, `city-tour.html`, `horchata-tasting.html`, `street-art-walk.html` | One page per experience |
 | `how-it-works.html` | Who does what |
 | `calendar.html`, `assets/calendar.js` | Public availability calendar (counts only, no names) |
 | `tools/calculator.html` | Break-even calculator for planning. Not linked from the site menu, `noindex`, but public to anyone with the URL. Illustrative numbers only. |
 | `data/sessions.json` | The sessions the calendar shows. **Edit this file to update availability.** |
 | `contact.html` | Enquiry form |
-| `cancel.html` | Cancellation / change form, emailed like the enquiry form. Link it in confirmation messages, pre-filled: `cancel.html?experience=padel&date=2026-12-20` |
+| `cancel.html` | Cancellation / change form, emailed like the enquiry form. Link it in confirmation messages, pre-filled: `cancel.html?experience=bike&date=2026-12-20` |
 | `legal-notice.html`, `privacy.html` | **Draft templates**, must be reviewed before launch |
 | `assets/style.css` | All the styling. Colours are the variables at the top. |
 | `assets/site.js` | Menu, scroll effects and the enquiry form |
@@ -35,7 +35,7 @@ python3 -m http.server 8080      # then open http://localhost:8080
    `action` in `contact.html`. FormSubmit asks the owner of that address to confirm it once, by email, on the first
    request. The address is visible in the page source; to hide it, activate the form, then replace the address in the
    `action` with the random alias FormSubmit emails you. Change the recipient by editing the `action` and `data-email`.
-4. **Real content:** replace the generic wording with the real partner clubs, bars and wineries, real photos, and the
+4. **Real content:** replace the generic wording with the real partner operators, bars and tour guides, real photos, and the
    real duration and price information once the partners are agreed. Nothing on the site names a partner or a price yet.
 5. **Business model check:** the whole site says the visitor books and pays the venue directly and that the site takes no
    payments. If that changes (she collects money or sells packages), the wording and the legal setup must change too.
@@ -50,10 +50,10 @@ python3 -m http.server 8080      # then open http://localhost:8080
 `data/sessions.json` lists the sessions. One entry per session:
 
 ```json
-{ "date": "2026-12-19", "time": "18:30", "experience": "padel", "title": "Social padel match", "capacity": 8, "booked": 5 }
+{ "date": "2026-12-19", "time": "18:30", "experience": "bike", "title": "Social bike ride", "capacity": 8, "booked": 5 }
 ```
 
-- `experience` is `padel`, `tapas` or `wine`. Free spots are `capacity - booked`, shown as free (3 or more), last spots (1-2) or full.
+- `experience` is `bike`, `tapas`, `tour`, `horchata` or `art`. Free spots are `capacity - booked`, shown as free (3 or more), last spots (1-2) or full.
 - Replace the sample `inDays` entries with real `date` values, and delete the `"sample": true` line, otherwise the page says it shows examples.
 - **The file is public.** Never put names or contact details in it: only counts.
 - Spots are updated by hand, so they can go stale. If two people request the last spot, whoever confirms first gets it.
