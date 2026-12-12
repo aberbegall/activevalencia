@@ -78,4 +78,4 @@ counts are therefore indicative only. The site, the confirmation email and the c
 
 ## Illustrations
 
-The experience pictures in `assets/img/` are original cartoon SVGs drawn for this site, so they need no attribution.
+The experience pictures in `assets/img/` are original caricature-style SVGs drawn for this site, so they need no attribution.
