@@ -15,7 +15,7 @@ python3 -m http.server 8080      # then open http://localhost:8080
 | File | What it is |
 |---|---|
 | `index.html` | Home page |
-| `bike-tour.html`, `tapas.html`, `city-tour.html`, `horchata-tasting.html`, `street-art-walk.html` | One page per experience |
+| `bike-tour.html`, `tapas.html`, `city-tour.html`, `padel.html`, `surf.html`, `street-art-walk.html` | One page per experience |
 | `how-it-works.html` | Who does what |
 | `calendar.html`, `assets/calendar.js` | Public availability calendar (counts only, no names) |
 | `tools/calculator.html` | Break-even calculator for planning. Not linked from the site menu, `noindex`, but public to anyone with the URL. Illustrative numbers only. |
@@ -53,7 +53,7 @@ python3 -m http.server 8080      # then open http://localhost:8080
 { "date": "2026-12-19", "time": "18:30", "experience": "bike", "title": "Social bike ride", "capacity": 8, "booked": 5 }
 ```
 
-- `experience` is `bike`, `tapas`, `tour`, `horchata` or `art`. Free spots are `capacity - booked`, shown as free (3 or more), last spots (1-2) or full.
+- `experience` is `bike`, `tapas`, `tour`, `padel`, `surf` or `art`. Free spots are `capacity - booked`, shown as free (3 or more), last spots (1-2) or full.
 - Replace the sample `inDays` entries with real `date` values, and delete the `"sample": true` line, otherwise the page says it shows examples.
 - **The file is public.** Never put names or contact details in it: only counts.
 - Spots are updated by hand, so they can go stale. If two people request the last spot, whoever confirms first gets it.
@@ -79,3 +79,27 @@ counts are therefore indicative only. The site, the confirmation email and the c
 ## Illustrations
 
 The experience pictures in `assets/img/` are original caricature-style SVGs drawn for this site, so they need no attribution.
+
+## Gallery photo credits
+
+The photos in `assets/img/gallery/` are from Wikimedia Commons under Creative Commons licences. Each page's caption credits the author and licence, and those credits must stay. If you replace a photo with your own, remove its caption credit and its line here.
+
+| File | Author | Licence | Source |
+| --- | --- | --- | --- |
+| `gallery/bike-1.jpg` | Pacopac | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:2019_09_25_Turistes_en_bicicleta_al_Jard%C3%AD_del_T%C3%BAria_de_Val%C3%A8ncia_02.jpg) |
+| `gallery/bike-2.jpg` | Pacopac | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:2019_04_11_Ciclistes_al_carril_bici_al_Jard%C3%AD_del_T%C3%BAria_03.jpg) |
+| `gallery/bike-3.jpg` | Pacopac | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:2017_03_19_Turistes_amb_bici_visitant_la_Falla_Na_Jordana.jpg) |
+| `gallery/tapas-1.jpg` | Entrophia | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Restaurante_Bar_Caf%C3%A9_Par%C3%ADs_-_Tapas_1.jpg) |
+| `gallery/tapas-2.jpg` | Grey World | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Bar_tapas_in_Murcia_-_6305833578.jpg) |
+| `gallery/tapas-3.jpg` | Tamorlan | CC BY 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Patatas_Bravas_-_Valencia_-2011.JPG) |
+| `gallery/tour-1.jpg` | Mstyslav Chernov | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Valencia_Cathedral_seen_from_Plaza_de_la_Virgen_(Virgin)._Valencia,_Spain,_Southwestern_Europe._September_28,_2014.jpg) |
+| `gallery/tour-2.jpg` | Diego Delso | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Puerta_de_los_Serranos,_Valencia,_Espa%C3%B1a,_2014-06-30,_DD_86.JPG) |
+| `gallery/tour-3.jpg` | Diego Delso | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Mercado_Central,_Valencia,_Espa%C3%B1a,_2014-06-30,_DD_117.JPG) |
+| `gallery/padel-1.jpg` | Nenad Stojković | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Multiple_Paddle_tennis_players_engage_in_a_lively_match_on_blue_courts_surrounded_by_lush_greenery.jpg) |
+| `gallery/padel-2.jpg` | Pitxiquin | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Pista_de_p%C3%A0del_a_la_pla%C3%A7a_mercadal_05.jpg) |
+| `gallery/surf-1.jpg` | Martin Cox | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Platja_dels_Terrers_(36857416706).jpg) |
+| `gallery/surf-2.jpg` | Michael Elleray | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Surfin_(5461861930).jpg) |
+| `gallery/surf-3.jpg` | GerritR | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Surfer_in_Peguera.jpg) |
+| `gallery/art-1.jpg` | Derek Rankine | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Carmen_Street_Art_(48711830931).jpg) |
+| `gallery/art-2.jpg` | Derek Rankine | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Carmen_Street_Art_(48711978312).jpg) |
+| `gallery/art-3.jpg` | Coentor | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Mural_del_carrer_de_Cadis_(Agost_15)_-_01.jpg) |
