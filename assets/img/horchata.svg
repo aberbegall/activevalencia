@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fde68a"/>
+      <stop offset="1" stop-color="#fff3d6"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="600" fill="url(#bg)"/>
+  <g stroke="#1f2933" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <!-- orange branch -->
+    <path d="M-10 95 Q150 110 300 80" fill="none" stroke-width="16"/>
+    <path d="M-10 95 Q150 110 300 80" fill="none" stroke="#8a5a14" stroke-width="7"/>
+    <g fill="#3f8f2f">
+      <path d="M60 100 Q80 150 130 160 Q120 115 60 100Z"/>
+      <path d="M180 98 Q170 40 220 25 Q225 75 180 98Z"/>
+      <path d="M250 85 Q300 120 330 160 Q280 150 250 85Z"/>
+    </g>
+    <circle cx="130" cy="140" r="34" fill="#f97316"/>
+    <circle cx="245" cy="140" r="30" fill="#f97316"/>
+    <path d="M120 125 q8 -6 16 0" fill="none" stroke="#fff" stroke-width="5"/>
+    <!-- sparkles -->
+    <g stroke="#e8590c" stroke-width="5">
+      <path d="M1000 120 v40 M980 140 h40"/><path d="M1110 200 v26 M1097 213 h26"/><path d="M380 160 v26 M367 173 h26"/>
+    </g>
+    <!-- marble table -->
+    <rect x="-10" y="430" width="1220" height="190" fill="#f4f1ec"/>
+    <g fill="none" stroke="#cfd6dd" stroke-width="4">
+      <path d="M80 470 q60 30 120 10 t130 30"/><path d="M640 520 q50 -20 110 0 t120 -10"/><path d="M950 470 q40 20 90 5"/>
+    </g>
+    <!-- straw -->
+    <path d="M520 200 L600 105" stroke-width="22"/>
+    <path d="M520 200 L600 105" stroke="#fff" stroke-width="12"/>
+    <path d="M532 186 L544 172 M556 158 L568 144 M580 129 L592 115" stroke="#d63a1e" stroke-width="12" stroke-linecap="butt"/>
+    <!-- glass -->
+    <path d="M410 175 L590 175 L565 470 L435 470 Z" fill="#fbf6ea"/>
+    <path d="M418 230 Q500 215 582 230" fill="none" stroke="#e9dcc3" stroke-width="5"/>
+    <path d="M430 195 L450 450" stroke="#fff" stroke-width="10"/>
+    <g fill="#e9dcc3" stroke="none">
+      <circle cx="530" cy="400" r="6"/><circle cx="545" cy="340" r="4"/><circle cx="470" cy="420" r="5"/>
+    </g>
+    <!-- glass face -->
+    <circle cx="475" cy="320" r="8" fill="#1f2933" stroke="none"/><circle cx="530" cy="320" r="8" fill="#1f2933" stroke="none"/>
+    <path d="M478 345 Q502 368 527 345" fill="none" stroke-width="6"/>
+    <ellipse cx="458" cy="345" rx="14" ry="8" fill="#f9a8d4" stroke="none"/><ellipse cx="548" cy="345" rx="14" ry="8" fill="#f9a8d4" stroke="none"/>
+    <!-- plate of fartons -->
+    <ellipse cx="850" cy="465" rx="230" ry="48" fill="#fff"/>
+    <ellipse cx="850" cy="460" rx="180" ry="30" fill="none" stroke="#9fb3c8" stroke-width="4"/>
+    <g>
+      <rect x="690" y="405" width="230" height="46" rx="23" fill="#e8b56b" transform="rotate(-6 805 428)"/>
+      <path d="M705 412 q30 10 50 0 t50 0 t50 0 t50 0" fill="none" stroke="#fff" stroke-width="9" transform="rotate(-6 805 428)"/>
+      <rect x="760" y="425" width="230" height="46" rx="23" fill="#e8b56b" transform="rotate(4 875 448)"/>
+      <path d="M775 432 q30 10 50 0 t50 0 t50 0 t50 0" fill="none" stroke="#fff" stroke-width="9" transform="rotate(4 875 448)"/>
+      <rect x="720" y="365" width="230" height="46" rx="23" fill="#e8b56b" transform="rotate(-2 835 388)"/>
+      <path d="M735 372 q30 10 50 0 t50 0 t50 0 t50 0" fill="none" stroke="#fff" stroke-width="9" transform="rotate(-2 835 388)"/>
+    </g>
+    <!-- tiger nuts -->
+    <g fill="#a0672a">
+      <ellipse cx="250" cy="480" rx="20" ry="15" transform="rotate(20 250 480)"/>
+      <ellipse cx="295" cy="495" rx="18" ry="14" transform="rotate(-15 295 495)"/>
+      <ellipse cx="225" cy="510" rx="19" ry="14"/>
+      <ellipse cx="1110" cy="495" rx="20" ry="15" transform="rotate(-20 1110 495)"/>
+      <ellipse cx="1150" cy="470" rx="18" ry="14"/>
+    </g>
+    <g stroke="#6b4318" stroke-width="3" fill="none">
+      <path d="M240 476 h18 M286 492 h16 M216 508 h18 M1100 492 h18 M1142 468 h16"/>
+    </g>
+  </g>
+</svg>

@@ -76,16 +76,6 @@ No activity is confirmed until the venue confirms it has room. The flow is: gues
 the venue confirms, ActiveValencia confirms to the guest, and the guest books and pays the venue. The calendar's spot
 counts are therefore indicative only. The site, the confirmation email and the calendar note all say this.
 
-## Photo credits
+## Illustrations
 
-Photos in `assets/img/` come from Wikimedia Commons and need the attribution shown in each page's caption:
-
-| File | Author | Licence |
-| --- | --- | --- |
-| `bike-tour.jpg` | Pacopac | CC BY-SA 4.0 |
-| `tapas.jpg` | Entrophia | CC BY 2.0 |
-| `city-tour.jpg` | Mstyslav Chernov | CC BY-SA 4.0 |
-| `horchata.jpg` | Juan Emilio Prades Bel | CC BY 4.0 |
-| `street-art.jpg` | Derek Rankine | CC BY 2.0 |
-
-Replace them with your own photos when you have them, and remove the caption credit if you do.
+The experience pictures in `assets/img/` are original cartoon SVGs drawn for this site, so they need no attribution.

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600">
+  <defs>
+    <pattern id="tiles" width="100" height="100" patternUnits="userSpaceOnUse">
+      <rect width="100" height="100" fill="#fff3dc"/>
+      <rect width="100" height="100" fill="none" stroke="#f0c36a" stroke-width="4"/>
+      <path d="M50 18 L82 50 L50 82 L18 50 Z" fill="#2b6cb0"/>
+      <circle cx="50" cy="50" r="12" fill="#ffb703"/>
+      <circle cx="0" cy="0" r="12" fill="#e8590c"/><circle cx="100" cy="0" r="12" fill="#e8590c"/>
+      <circle cx="0" cy="100" r="12" fill="#e8590c"/><circle cx="100" cy="100" r="12" fill="#e8590c"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="600" fill="url(#tiles)"/>
+  <g stroke="#1f2933" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <!-- table -->
+    <rect x="-10" y="390" width="1220" height="230" fill="#b7791f"/>
+    <g stroke="#8a5a14" stroke-width="4" fill="none">
+      <path d="M0 450 H1200 M0 520 H1200"/>
+      <path d="M200 395 v55 M760 450 v70 M420 520 v80 M1000 395 v55"/>
+    </g>
+    <!-- beer glass (caña) -->
+    <path d="M555 205 L645 205 L632 395 L568 395 Z" fill="#ffcc33"/>
+    <path d="M550 210 Q560 175 585 185 Q600 165 620 182 Q645 172 650 210 Z" fill="#fff"/>
+    <g fill="#fff" stroke="none" opacity=".8">
+      <circle cx="585" cy="260" r="5"/><circle cx="610" cy="300" r="4"/><circle cx="595" cy="340" r="6"/><circle cx="620" cy="250" r="3"/>
+    </g>
+    <path d="M572 225 L580 380" stroke="#fff" stroke-width="7" opacity=".7"/>
+    <!-- bravas plate -->
+    <ellipse cx="370" cy="430" rx="215" ry="72" fill="#fff"/>
+    <ellipse cx="370" cy="425" rx="165" ry="48" fill="none" stroke="#9fb3c8" stroke-width="4"/>
+    <g fill="#f6c445">
+      <rect x="250" y="370" width="62" height="54" rx="12" transform="rotate(-10 281 397)"/>
+      <rect x="320" y="352" width="62" height="54" rx="12" transform="rotate(8 351 379)"/>
+      <rect x="395" y="365" width="62" height="54" rx="12" transform="rotate(-6 426 392)"/>
+      <rect x="290" y="405" width="62" height="54" rx="12" transform="rotate(12 321 432)"/>
+      <rect x="365" y="410" width="62" height="54" rx="12" transform="rotate(-14 396 437)"/>
+      <rect x="440" y="400" width="56" height="50" rx="12" transform="rotate(6 468 425)"/>
+    </g>
+    <path d="M270 380 q30 -18 60 0 q35 -22 70 -2 q30 -12 55 8 q-10 30 -45 22 q-30 18 -65 2 q-35 12 -70 -4z" fill="#d63a1e"/>
+    <path d="M300 395 q15 -10 30 0 t30 0 t30 0 t30 0" fill="none" stroke="#fff" stroke-width="7"/>
+    <!-- toothpick -->
+    <line x1="470" y1="375" x2="520" y2="300" stroke-width="6"/>
+    <line x1="470" y1="375" x2="520" y2="300" stroke="#f0d39a" stroke-width="2"/>
+    <!-- steam -->
+    <g fill="none" stroke="#fff" stroke-width="7">
+      <path d="M300 320 q-15 -20 0 -40 t0 -40"/><path d="M360 305 q-15 -20 0 -40 t0 -40"/><path d="M420 320 q-15 -20 0 -40 t0 -40"/>
+    </g>
+    <!-- calamari plate -->
+    <ellipse cx="840" cy="440" rx="205" ry="68" fill="#fff"/>
+    <ellipse cx="840" cy="435" rx="158" ry="45" fill="none" stroke="#9fb3c8" stroke-width="4"/>
+    <g fill="#f0c36a">
+      <ellipse cx="760" cy="410" rx="48" ry="28"/><ellipse cx="840" cy="395" rx="48" ry="28"/>
+      <ellipse cx="920" cy="410" rx="48" ry="28"/><ellipse cx="800" cy="445" rx="48" ry="28"/>
+      <ellipse cx="885" cy="448" rx="48" ry="28"/>
+    </g>
+    <g fill="#fff">
+      <ellipse cx="760" cy="410" rx="22" ry="11"/><ellipse cx="840" cy="395" rx="22" ry="11"/>
+      <ellipse cx="920" cy="410" rx="22" ry="11"/><ellipse cx="800" cy="445" rx="22" ry="11"/>
+      <ellipse cx="885" cy="448" rx="22" ry="11"/>
+    </g>
+    <!-- lemon wedge -->
+    <path d="M960 450 A55 55 0 0 0 1015 395 L960 395 Z" fill="#ffe14d"/>
+    <path d="M960 395 L1000 432 M960 395 L985 445 M960 395 L1010 415" stroke-width="3" fill="none"/>
+    <!-- olives -->
+    <ellipse cx="1110" cy="420" rx="55" ry="22" fill="#fff"/>
+    <circle cx="1095" cy="408" r="16" fill="#6b8e23"/><circle cx="1125" cy="410" r="16" fill="#6b8e23"/><circle cx="1110" cy="392" r="16" fill="#556b2f"/>
+    <ellipse cx="90" cy="430" rx="60" ry="24" fill="#fff"/>
+    <circle cx="72" cy="418" r="17" fill="#556b2f"/><circle cx="106" cy="420" r="17" fill="#6b8e23"/><circle cx="90" cy="400" r="17" fill="#6b8e23"/>
+  </g>
+</svg>

@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a5b4fc"/>
+      <stop offset="1" stop-color="#eef0ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="600" fill="url(#sky)"/>
+  <g stroke="#1f2933" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <!-- clouds and sun -->
+    <circle cx="150" cy="150" r="50" fill="#ffb703"/>
+    <path d="M300 140 a30 30 0 0 1 50 -25 a38 38 0 0 1 72 8 a25 25 0 0 1 16 42 h-134 a22 22 0 0 1 -4 -25z" fill="#fff"/>
+    <path d="M960 120 a30 30 0 0 1 50 -25 a38 38 0 0 1 72 8 a25 25 0 0 1 16 42 h-134 a22 22 0 0 1 -4 -25z" fill="#fff"/>
+    <!-- bell tower -->
+    <rect x="760" y="130" width="130" height="350" fill="#e9d3a8"/>
+    <rect x="750" y="120" width="150" height="22" fill="#d9bd85"/>
+    <rect x="790" y="96" width="70" height="26" fill="#d9bd85"/>
+    <path d="M808 96 L825 70 L842 96 Z" fill="#d9bd85"/>
+    <path d="M790 230 V180 a35 35 0 0 1 70 0 V230 Z" fill="#4a3b2a"/>
+    <path d="M808 220 q17 -30 34 0 z" fill="#ffb703"/>
+    <line x1="760" y1="250" x2="890" y2="250"/>
+    <rect x="808" y="300" width="34" height="50" rx="17" fill="#4a3b2a"/>
+    <rect x="808" y="390" width="34" height="50" rx="17" fill="#4a3b2a"/>
+    <!-- dome -->
+    <path d="M500 300 A85 85 0 0 1 670 300 Z" fill="#2b6cb0"/>
+    <path d="M585 215 V300 M540 228 Q560 260 555 300 M630 228 Q610 260 615 300" fill="none" stroke="#fff" stroke-width="5"/>
+    <path d="M500 300 A85 85 0 0 1 670 300" fill="none"/>
+    <line x1="585" y1="215" x2="585" y2="185"/><circle cx="585" cy="180" r="8" fill="#ffb703"/>
+    <!-- cathedral body -->
+    <rect x="390" y="300" width="370" height="180" fill="#f6ead6"/>
+    <path d="M390 300 L470 255 L550 300 Z" fill="#e9d3a8"/>
+    <circle cx="470" cy="345" r="26" fill="#c026d3"/>
+    <path d="M470 319 V371 M444 345 H496" stroke-width="4"/>
+    <path d="M440 480 V420 a30 38 0 0 1 60 0 V480 Z" fill="#8a5a14"/>
+    <path d="M590 480 V410 a35 45 0 0 1 70 0 V480 Z" fill="#8a5a14"/>
+    <g fill="#4a3b2a">
+      <rect x="560" y="330" width="22" height="45" rx="11"/><rect x="680" y="330" width="22" height="45" rx="11"/>
+    </g>
+    <!-- plaza -->
+    <rect x="-10" y="475" width="1220" height="140" fill="#d9c6a5"/>
+    <g fill="none" stroke="#b8a27f" stroke-width="4">
+      <path d="M40 510 h70 M160 540 h80 M300 505 h60 M420 560 h90 M600 520 h70 M740 550 h80 M880 510 h60 M1000 545 h90 M1110 505 h60"/>
+    </g>
+    <!-- guide -->
+    <line x1="320" y1="420" x2="355" y2="180" stroke-width="6"/>
+    <path d="M355 180 L425 198 L355 222 Z" fill="#e8590c"/>
+    <path d="M280 500 L290 440 M300 500 L300 440" stroke-width="22"/>
+    <path d="M280 500 L290 440 M300 500 L300 440" stroke="#08515e" stroke-width="12"/>
+    <path d="M270 450 Q270 380 295 370 Q320 380 320 450 Z" fill="#e8590c"/>
+    <path d="M310 385 L325 330" stroke-width="20"/><path d="M310 385 L325 330" stroke="#f3c08f" stroke-width="10"/>
+    <circle cx="295" cy="338" r="28" fill="#f3c08f"/>
+    <path d="M265 332 Q295 290 325 332 Z" fill="#ffb703"/>
+    <path d="M258 334 H332" stroke-width="6"/>
+    <circle cx="287" cy="345" r="3.5" fill="#1f2933" stroke="none"/><circle cx="305" cy="345" r="3.5" fill="#1f2933" stroke="none"/>
+    <path d="M286 356 Q296 366 306 356" fill="none" stroke-width="4"/>
+    <!-- tourists -->
+    <g>
+      <path d="M965 495 V445 M985 495 V445" stroke-width="20"/>
+      <path d="M965 495 V445 M985 495 V445" stroke="#4f46e5" stroke-width="10"/>
+      <path d="M950 455 Q950 390 975 385 Q1000 390 1000 455 Z" fill="#c5e03a"/>
+      <circle cx="975" cy="355" r="26" fill="#e0a878"/>
+      <path d="M950 345 Q975 320 1000 345" fill="#7a4a2a"/>
+      <circle cx="968" cy="360" r="3.5" fill="#1f2933" stroke="none"/><circle cx="984" cy="360" r="3.5" fill="#1f2933" stroke="none"/>
+      <rect x="960" y="400" width="30" height="22" rx="4" fill="#1f2933"/><circle cx="975" cy="411" r="6" fill="#9ad7e8" stroke="none"/>
+    </g>
+    <g>
+      <path d="M1065 495 V450 M1085 495 V450" stroke-width="20"/>
+      <path d="M1065 495 V450 M1085 495 V450" stroke="#1f2933" stroke-width="10"/>
+      <path d="M1050 460 Q1050 400 1075 395 Q1100 400 1100 460 Z" fill="#c026d3"/>
+      <circle cx="1075" cy="365" r="26" fill="#f3c08f"/>
+      <path d="M1046 362 Q1050 325 1075 330 Q1102 325 1104 362 Q1090 345 1075 348 Q1060 345 1046 362Z" fill="#ffb703"/>
+      <circle cx="1068" cy="370" r="3.5" fill="#1f2933" stroke="none"/><circle cx="1084" cy="370" r="3.5" fill="#1f2933" stroke="none"/>
+      <path d="M1068 380 Q1076 386 1084 380" fill="none" stroke-width="4"/>
+    </g>
+    <!-- pigeon -->
+    <ellipse cx="560" cy="515" rx="30" ry="18" fill="#9fb3c8"/>
+    <circle cx="585" cy="498" r="12" fill="#9fb3c8"/>
+    <path d="M596 498 L606 502 L596 505" fill="#ffb703" stroke-width="3"/>
+    <path d="M555 533 v10 M570 533 v10" stroke-width="4"/>
+  </g>
+</svg>

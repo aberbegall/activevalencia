@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600">
+  <defs>
+    <pattern id="bricks" width="120" height="60" patternUnits="userSpaceOnUse">
+      <rect width="120" height="60" fill="#d9734e"/>
+      <path d="M0 0 H120 M0 30 H120 M60 0 V30 M0 30 V60 M120 30 V60" stroke="#b8553a" stroke-width="4" fill="none"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="600" fill="url(#bricks)"/>
+  <g stroke="#1f2933" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <!-- paint splash behind mural -->
+    <path d="M420 160 Q500 70 620 110 Q760 80 790 200 Q860 300 780 400 Q700 480 590 450 Q470 470 420 380 Q350 280 420 160Z" fill="#fff8ee"/>
+    <!-- sun mural rays -->
+    <g>
+      <path d="M600 290 L560 110 L640 110 Z" fill="#c026d3"/>
+      <path d="M600 290 L760 180 L790 250 Z" fill="#0b7285"/>
+      <path d="M600 290 L780 350 L740 420 Z" fill="#c5e03a"/>
+      <path d="M600 290 L640 460 L560 460 Z" fill="#c026d3"/>
+      <path d="M600 290 L460 420 L420 350 Z" fill="#0b7285"/>
+      <path d="M600 290 L420 230 L450 165 Z" fill="#c5e03a"/>
+    </g>
+    <circle cx="600" cy="290" r="120" fill="#ffb703"/>
+    <!-- face with sunglasses -->
+    <path d="M520 265 h70 v18 a35 30 0 0 1 -70 0 Z" fill="#1f2933"/>
+    <path d="M610 265 h70 v18 a35 30 0 0 1 -70 0 Z" fill="#1f2933"/>
+    <path d="M590 270 h20" stroke-width="8"/>
+    <path d="M538 272 l14 0" stroke="#fff" stroke-width="5"/><path d="M628 272 l14 0" stroke="#fff" stroke-width="5"/>
+    <path d="M545 330 Q600 385 655 330 Z" fill="#d63a1e"/>
+    <path d="M570 345 Q600 368 630 345" fill="#f9a8d4" stroke="none"/>
+    <ellipse cx="530" cy="325" rx="16" ry="10" fill="#f472b6" stroke="none"/><ellipse cx="670" cy="325" rx="16" ry="10" fill="#f472b6" stroke="none"/>
+    <!-- drips -->
+    <path d="M420 390 v40 a9 9 0 0 0 18 0 v-35 Z" fill="#0b7285"/>
+    <!-- graffiti letters -->
+    <text x="45" y="320" transform="rotate(-10 180 280)" font-family="'Arial Black', 'Trebuchet MS', Impact, sans-serif" font-weight="900" font-size="128" fill="#c5e03a" stroke="#1f2933" stroke-width="12" paint-order="stroke">VLC</text>
+    <g fill="#fff" stroke="none">
+      <circle cx="110" cy="200" r="7"/><circle cx="340" cy="185" r="5"/><circle cx="130" cy="380" r="6"/>
+    </g>
+    <!-- heart tag -->
+    <path d="M1000 160 c-25 -35 -75 -10 -55 30 l55 50 l55 -50 c20 -40 -30 -65 -55 -30Z" fill="#f472b6"/>
+    <!-- pavement -->
+    <rect x="-10" y="480" width="1220" height="140" fill="#9aa5b1"/>
+    <path d="M0 480 H1200" stroke-width="8"/>
+    <path d="M150 480 l-40 120 M450 480 l-20 120 M750 480 l20 120 M1050 480 l40 120" stroke="#7b8794" stroke-width="4"/>
+    <!-- spray can -->
+    <g transform="rotate(12 960 400)">
+      <rect x="920" y="320" width="80" height="170" rx="16" fill="#e8590c"/>
+      <rect x="920" y="370" width="80" height="60" fill="#fff"/>
+      <path d="M935 400 q12 -15 25 0 t25 0" fill="none" stroke="#c026d3" stroke-width="7"/>
+      <path d="M930 320 Q960 285 990 320 Z" fill="#cbd2d9"/>
+      <rect x="950" y="282" width="20" height="16" rx="3" fill="#1f2933"/>
+    </g>
+    <!-- spray cloud -->
+    <g fill="#f472b6" stroke="none" opacity=".85">
+      <circle cx="905" cy="275" r="12"/><circle cx="880" cy="262" r="9"/><circle cx="870" cy="285" r="7"/><circle cx="850" cy="268" r="5"/><circle cx="890" cy="245" r="5"/>
+    </g>
+    <!-- cat -->
+    <g>
+      <path d="M220 490 Q215 420 250 405 Q290 420 285 490 Z" fill="#1f2933"/>
+      <circle cx="252" cy="390" r="30" fill="#1f2933"/>
+      <path d="M228 375 L232 345 L250 365 Z M276 375 L272 345 L254 365 Z" fill="#1f2933"/>
+      <circle cx="242" cy="388" r="5" fill="#c5e03a" stroke="none"/><circle cx="262" cy="388" r="5" fill="#c5e03a" stroke="none"/>
+      <path d="M285 480 Q330 470 320 430" fill="none" stroke-width="12"/>
+    </g>
+  </g>
+</svg>
