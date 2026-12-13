@@ -3,7 +3,7 @@
   var root = document.getElementById("calendar");
   if (!root) return;
 
-  var EXPERIENCES = { boat: "Boat trip", tapas: "Tapas", padel: "Padel", surf: "Surf" };
+  var EXPERIENCES = { padel: "Padel Social", tapas: "Tapas Tour", boat: "Boat trip", surf: "Surf" };
   var LAST_SPOTS = 2;
   var MAX_PILLS = 3;
   var state = { sessions: [], filter: "all", year: 0, month: 0, selected: "" };

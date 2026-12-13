@@ -1,7 +1,7 @@
 # ActiveValencia website
 
-A small static site (plain HTML, CSS and a little JavaScript) for activevalencia.com: boat trips, tapas evenings,
-padel with drinks and surf lessons in Valencia. No build step, no dependencies, no cookies, no analytics.
+A small static site (plain HTML, CSS and a little JavaScript) for activevalencia.com: social events for Valencia's international
+community: Padel Social (with drinks), tapas tours, sunset boat trips and surf lessons. No build step, no dependencies, no cookies, no analytics.
 
 ## Preview it
 
@@ -15,7 +15,7 @@ python3 -m http.server 8080      # then open http://localhost:8080
 | File | What it is |
 |---|---|
 | `index.html` | Home page |
-| `boat-trips.html`, `tapas.html`, `padel.html`, `surf.html` | One page per experience. Every page repeats the same header and footer, so a menu change must be made in each page. |
+| `padel.html`, `tapas.html`, `boat-trips.html`, `surf.html` | One page per experience. Every page repeats the same header and footer, so a menu change must be made in each page. |
 | `how-it-works.html` | Who does what |
 | `calendar.html`, `assets/calendar.js` | Public availability calendar (counts only, no names) |
 | `tools/calculator.html` | Break-even calculator for planning. Not linked from the site menu, `noindex`, but public to anyone with the URL. Illustrative numbers only. |
@@ -56,7 +56,7 @@ python3 -m http.server 8080      # then open http://localhost:8080
 { "date": "2026-12-19", "time": "18:30", "experience": "boat", "title": "Sunset sail from La Marina", "capacity": 10, "booked": 5 }
 ```
 
-- `experience` is `boat`, `tapas`, `padel` or `surf`. Free spots are `capacity - booked`, shown as free (3 or more), last spots (1-2) or full.
+- `experience` is `padel`, `tapas`, `boat` or `surf`. Free spots are `capacity - booked`, shown as free (3 or more), last spots (1-2) or full.
 - Replace the sample `inDays` entries with real `date` values, and delete the `"sample": true` line, otherwise the page says it shows examples.
 - **The file is public.** Never put names or contact details in it: only counts.
 - Spots are updated by hand, so they can go stale. If two people request the last spot, whoever confirms first gets it.
