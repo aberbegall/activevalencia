@@ -52,4 +52,4 @@ Other end states: Cancelled by guest, Cancelled by venue, No-show, Lost (no answ
    and **Commission received** (Yes / No / Partly). Freeze the top row. Add conditional formatting so overdue
    **Next action due** dates turn red.
 2. **Availability (public).** Import `availability-sheet-template.csv` into a separate sheet. This one will later feed the website.
-   `experience` must be `bike`, `tapas`, `tour`, `padel`, `surf` or `art`, dates are `YYYY-MM-DD`, and `booked` means places the venue has confirmed.
+   `experience` must be `boat`, `tapas`, `padel` or `surf`, dates are `YYYY-MM-DD`, and `booked` means places the venue has confirmed.

@@ -1,6 +1,6 @@
 # Partner agreement template (referral fee)
 
-For padel clubs, surf schools and tapas bars (works for any venue). Replace every `[bracket]`. Keep it to one page and send it as a PDF
+For boat companies, padel clubs, surf schools and tapas bars (works for any venue). Replace every `[bracket]`. Keep it to one page and send it as a PDF
 or by email, and have the venue reply "agreed". Spanish version below the English one.
 
 **This is a plain-language draft, not legal advice. Before using it, have your gestor or a lawyer check it, especially
@@ -23,7 +23,8 @@ Nothing is booked until the Venue has confirmed it.
 
 **3. Fee.** The Venue pays ActiveValencia **[15]%** of the price paid by each referred guest, excluding VAT and tips.
 
-- **Padel:** the court fee, class or session fee for the group (not equipment hire or food and drink).
+- **Boat trips:** the ticket or charter price paid by the group (not extra catering or drinks bought on board).
+- **Padel:** the court, class or session fee for the group, including the after-game drinks when the club sells them as part of the session (not equipment hire or extra food and drink).
 - **Surf:** the lesson or coaching fee, board and wetsuit included (not extra equipment sales or food and drink).
 - **Tapas:** the price of the set tour or menu. For an à la carte visit, the food and drink bill.
 - No fee is due on cancelled bookings, no-shows that were not charged, or refunded amounts.
@@ -65,7 +66,8 @@ que el Local la confirme.
 **3. Comisión.** El Local paga a ActiveValencia el **[15]%** del precio pagado por cada cliente recomendado, sin IVA ni
 propinas.
 
-- **Pádel:** el precio de la pista, clase o sesión del grupo (sin alquiler de material ni consumiciones).
+- **Barco:** el precio del billete o del chárter que paga el grupo (sin catering ni bebidas extra compradas a bordo).
+- **Pádel:** el precio de la pista, clase o sesión del grupo, incluidas las bebidas después del partido cuando el club las vende como parte de la sesión (sin alquiler de material ni otras consumiciones).
 - **Surf:** el precio de la clase o del entrenamiento, con tabla y neopreno incluidos (sin venta de material extra ni consumiciones).
 - **Tapas:** el precio de la ruta o menú cerrado. En una visita a la carta, la cuenta de comida y bebida.
 - No se debe comisión por reservas canceladas, ausencias no cobradas ni importes reembolsados.
@@ -92,7 +94,7 @@ Firmado por ActiveValencia: [nombre] &nbsp;&nbsp;&nbsp; Firmado por el Local: [n
 
 ## Notes for her
 
-- **Padel and surf are both on the site** (`padel.html`, `surf.html`), and each has its own fee clause above.
+- **Boat trips, padel and surf are all on the site** (`boat-trips.html`, `padel.html`, `surf.html`), and each has its own fee clause above. The padel page promises drinks after every session, so agree that with each club.
 - Start with one tapas bar and one padel club and see how the monthly reporting goes before approaching more.
 - Keep a simple sheet of request IDs and what each venue owes. `requests-sheet-template.csv` already has the columns.
 - 15% is a starting point. Check what the venue earns per guest; a lower percentage on a higher-priced set menu may be fairer.
