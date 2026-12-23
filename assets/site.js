@@ -2,7 +2,7 @@
 // and only once CF_ANALYTICS_TOKEN below is filled in.
 (function () {
   // Cloudflare Web Analytics: paste the site token from Cloudflare > Analytics & Logs > Web Analytics.
-  var CF_ANALYTICS_TOKEN = "";
+  var CF_ANALYTICS_TOKEN = "2f4f3ec23ddb4ba589485808b52f0093";
   if (CF_ANALYTICS_TOKEN) {
     var beacon = document.createElement("script");
     beacon.defer = true;
