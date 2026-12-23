@@ -1,5 +1,16 @@
-// ActiveValencia: tiny script. No cookies, no analytics, no third-party requests.
+// ActiveValencia: tiny script. No cookies. The only third-party request is Cloudflare Web Analytics (cookie-free),
+// and only once CF_ANALYTICS_TOKEN below is filled in.
 (function () {
+  // Cloudflare Web Analytics: paste the site token from Cloudflare > Analytics & Logs > Web Analytics.
+  var CF_ANALYTICS_TOKEN = "";
+  if (CF_ANALYTICS_TOKEN) {
+    var beacon = document.createElement("script");
+    beacon.defer = true;
+    beacon.src = "https://static.cloudflareinsights.com/beacon.min.js";
+    beacon.setAttribute("data-cf-beacon", JSON.stringify({ token: CF_ANALYTICS_TOKEN }));
+    document.head.appendChild(beacon);
+  }
+
   var toggle = document.querySelector(".nav-toggle");
   var nav = document.getElementById("nav");
   if (toggle && nav) {

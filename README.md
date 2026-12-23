@@ -1,7 +1,7 @@
 # ActiveValencia website
 
 A small static site (plain HTML, CSS and a little JavaScript) for activevalencia.com: social events for Valencia's international
-community: Padel Social (with drinks), tapas tours, sunset boat trips and surf lessons. No build step, no dependencies, no cookies, no analytics.
+community: Padel Social (with drinks), tapas tours, sunset boat trips and surf lessons. No build step, no dependencies, no cookies. Visit statistics use cookie-free Cloudflare Web Analytics (see below).
 
 ## Preview it
 
@@ -36,7 +36,10 @@ python3 -m http.server 8080      # then open http://localhost:8080
    request. The address is visible in the page source; to hide it, activate the form, then replace the address in the
    `action` with the random alias FormSubmit emails you. Change the recipient by editing the `action` and `data-email`.
 4. **Real content:** replace the generic wording with the real partner boat companies, padel clubs, surf schools and bars, your own photos, and the
-   real duration and price information once the partners are agreed. Nothing on the site names a partner or a price yet.
+   real duration once the partners are agreed. Nothing on the site names a partner yet.
+   **Prices** shown are estimated "from" prices per person, not partner quotes: Padel Social €15, Tapas Tour €45,
+   Sunset Boat Trip €45, Surf lesson €35. They appear on the home cards, the home search box and each experience page
+   (hero badge and the essentials box). Replace them with the agreed prices in all those places.
 5. **Business model check:** the whole site says the visitor books and pays the venue directly and that the site takes no
    payments. If that changes (she collects money or sells packages), the wording and the legal setup must change too.
    Confirm with Turisme Comunitat Valenciana or a gestor before taking payments.
@@ -79,29 +82,35 @@ No activity is confirmed until the venue confirms it has room. The flow is: gues
 the venue confirms, ActiveValencia confirms to the guest, and the guest books and pays the venue. The calendar's spot
 counts are therefore indicative only. The site, the confirmation email and the calendar note all say this.
 
+## Visitor statistics
+
+GitHub Pages has no visitor logs, so the site uses Cloudflare Web Analytics (free, no cookies, no consent banner needed).
+It shows visits and page views per page, country, device type, browser, OS and referrer, but not individual IP addresses.
+To switch it on, add the site in Cloudflare > Analytics & Logs > Web Analytics (hostname `aberbegall.github.io`, or your
+own domain later), choose the manual JavaScript snippet, copy the `token` value, and paste it into
+`CF_ANALYTICS_TOKEN` at the top of `assets/site.js`. The stats appear in the same Cloudflare page.
+
 ## Photo credits
 
-Every photo in `assets/img/hero/` and `assets/img/gallery/` is from Wikimedia Commons under a Creative Commons licence. Each
+Every photo in `assets/img/hero/` and `assets/img/gallery/` is from Wikimedia Commons, was taken in Valencia or its metro area, and is under a Creative Commons licence. Each
 page credits the author and licence next to the photo (hero credits sit in the bottom corner of the hero), and those
 credits must stay. When you replace a photo with your own, remove its credit and its line here. Your own photos of real
 events (people playing, eating, sailing together) will sell the social side far better than these.
 
 | File | Author | Licence | Source |
 | --- | --- | --- | --- |
+| `hero/hero-boat.jpg` | Dorieo | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Atardecer_en_la_Albufera_01.jpg) |
+| `hero/hero-home.jpg` | Boris Dzhingarov | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Malvarrosa_Beach%2C_Valencia%2C_Spain_%2830407979126%29.jpg) |
+| `hero/hero-padel.jpg` | Areyes108 | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Valencia-20120618-00300.jpg) |
+| `hero/hero-surf.jpg` | Joanbanjo | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Diumenge_a_la_Patacona%2C_Alboraia.jpg) |
+| `hero/hero-tapas.jpg` | Enric | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:120_Bar_El_Kiosko%2C_c._dels_Drets_38_-_pl._Doctor_Collado_%28Val%C3%A8ncia%29%2C_interior.jpg) |
+| `hero/hero-team.jpg` | Diego Delso | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Plaza_de_la_Virgen,_Valencia,_Espa%C3%B1a,_2014-06-30,_DD_163.JPG) |
 | `gallery/boat-1.jpg` | Falk2 | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:L04_406_Valencia,_Hafeneinfahrt_Nord.jpg) |
 | `gallery/boat-3.jpg` | rafa_castillo (Flickr) | CC BY-SA 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Albufera_Sailboat.jpg) |
-| `hero/hero-boat.jpg` | Dorieo | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Atardecer_en_la_Albufera_01.jpg) |
-| `hero/hero-home.jpg` | Diliff | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Hemispheric_Twilight_-_Valencia,_Spain_-_Jan_2007.jpg) |
-| `hero/hero-padel.jpg` | Nenad Stojković | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Multiple_Paddle_tennis_players_engage_in_a_lively_match_on_blue_courts_surrounded_by_lush_greenery.jpg) |
-| `hero/hero-surf.jpg` | Martin Cox | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Platja_dels_Terrers_(36857416706).jpg) |
-| `hero/hero-tapas.jpg` | Toben | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Spanish_Tapas.jpg) |
-| `hero/hero-team.jpg` | Diego Delso | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Plaza_de_la_Virgen,_Valencia,_Espa%C3%B1a,_2014-06-30,_DD_163.JPG) |
-| `gallery/padel-1.jpg` | Nenad Stojković | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Multiple_Paddle_tennis_players_engage_in_a_lively_match_on_blue_courts_surrounded_by_lush_greenery.jpg) |
-| `gallery/padel-2.jpg` | Pitxiquin | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Pista_de_p%C3%A0del_a_la_pla%C3%A7a_mercadal_05.jpg) |
-| `gallery/padel-3.jpg` | kerinin | CC BY-SA 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Vermut_de_Grifo.jpg) |
-| `gallery/surf-1.jpg` | Martin Cox | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Platja_dels_Terrers_(36857416706).jpg) |
-| `gallery/surf-2.jpg` | Michael Elleray | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Surfin_(5461861930).jpg) |
-| `gallery/surf-3.jpg` | GerritR | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Surfer_in_Peguera.jpg) |
-| `gallery/tapas-1.jpg` | Entrophia | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Restaurante_Bar_Caf%C3%A9_Par%C3%ADs_-_Tapas_1.jpg) |
-| `gallery/tapas-2.jpg` | Grey World | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Bar_tapas_in_Murcia_-_6305833578.jpg) |
-| `gallery/tapas-3.jpg` | Tamorlan | CC BY 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Patatas_Bravas_-_Valencia_-2011.JPG) |
+| `gallery/padel-2.jpg` | Joanbanjo | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Terrassa_d%27un_bar_amb_Val%C3%A8ncia_al_fons.JPG) |
+| `gallery/padel-3.jpg` | Enric | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:087_Pla%C3%A7a_Redona_%28Val%C3%A8ncia%29%2C_detall.jpg) |
+| `gallery/surf-2.jpg` | Macondo | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Platja_de_la_Patacona_amb_pluja-2.jpg) |
+| `gallery/surf-3.jpg` | Alexkom000 | CC BY 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:2026-11-29_Sunset_at_Playa_de_Las_Arenas_1.jpg) |
+| `gallery/tapas-1.jpg` | Coentor | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Plat_de_Tellines.jpg) |
+| `gallery/tapas-2.jpg` | 19Tarrestnom65 | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Croquetas_de_garbanzo%2C_Restaurante_El_Refugio%2C_Valencia.jpg) |
+| `gallery/tapas-3.jpg` | Francesc Fort | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:El_Rastro_bar_-_2.jpg) |
