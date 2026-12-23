@@ -1,7 +1,7 @@
 # ActiveValencia website
 
-A small static site (plain HTML, CSS and a little JavaScript) for activevalencia.com: social events for Valencia's international
-community: Padel Social (with drinks), tapas tours, sunset boat trips and surf lessons. No build step, no dependencies, no cookies. Visit statistics use cookie-free Cloudflare Web Analytics (see below).
+A small static site (plain HTML, CSS and a little JavaScript) for activevalencia.com: activities for visitors to
+Valencia: Padel Social (with drinks), tapas tours, sunset boat trips and surf lessons. No build step, no dependencies, no cookies. Visit statistics use cookie-free Cloudflare Web Analytics (see below).
 
 ## Preview it
 
