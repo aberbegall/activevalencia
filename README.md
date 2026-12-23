@@ -101,12 +101,13 @@ events (people playing, eating, sailing together) will sell the social side far 
 | --- | --- | --- | --- |
 | `hero/hero-boat.jpg` | Dorieo | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Atardecer_en_la_Albufera_01.jpg) |
 | `hero/hero-home.jpg` | Boris Dzhingarov | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Malvarrosa_Beach%2C_Valencia%2C_Spain_%2830407979126%29.jpg) |
-| `hero/hero-padel.jpg` | Areyes108 | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Valencia-20120618-00300.jpg) |
+| `hero/hero-padel.jpg` | 19Tarrestnom65 | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Polideportivo_municipal_Antonio_Samaranch%2C_Valencia_04.jpg) |
 | `hero/hero-surf.jpg` | Joanbanjo | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Diumenge_a_la_Patacona%2C_Alboraia.jpg) |
 | `hero/hero-tapas.jpg` | Enric | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:120_Bar_El_Kiosko%2C_c._dels_Drets_38_-_pl._Doctor_Collado_%28Val%C3%A8ncia%29%2C_interior.jpg) |
 | `hero/hero-team.jpg` | Diego Delso | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Plaza_de_la_Virgen,_Valencia,_Espa%C3%B1a,_2014-06-30,_DD_163.JPG) |
 | `gallery/boat-1.jpg` | Falk2 | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:L04_406_Valencia,_Hafeneinfahrt_Nord.jpg) |
 | `gallery/boat-3.jpg` | rafa_castillo (Flickr) | CC BY-SA 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Albufera_Sailboat.jpg) |
+| `gallery/padel-1.jpg` | 19Tarrestnom65 | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Polideportivo_municipal_Antonio_Samaranch%2C_Valencia_03.jpg) |
 | `gallery/padel-2.jpg` | Joanbanjo | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Terrassa_d%27un_bar_amb_Val%C3%A8ncia_al_fons.JPG) |
 | `gallery/padel-3.jpg` | Enric | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:087_Pla%C3%A7a_Redona_%28Val%C3%A8ncia%29%2C_detall.jpg) |
 | `gallery/surf-2.jpg` | Macondo | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Platja_de_la_Patacona_amb_pluja-2.jpg) |
