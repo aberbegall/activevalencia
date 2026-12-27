@@ -17,9 +17,9 @@ python3 -m http.server 8080      # then open http://localhost:8080
 | `index.html` | Home page |
 | `padel.html`, `tapas.html`, `boat-trips.html`, `surf.html` | One page per experience. Every page repeats the same header and footer, so a menu change must be made in each page. |
 | `how-it-works.html` | Who does what |
-| `calendar.html`, `assets/calendar.js` | Public availability calendar (counts only, no names) |
+| `calendar.html`, `assets/calendar.js` | Public availability calendar (counts only, no names), fed by a published Google Sheet |
 | `tools/calculator.html` | Break-even calculator for planning. Not linked from the site menu, `noindex`, but public to anyone with the URL. Illustrative numbers only. |
-| `data/sessions.json` | The sessions the calendar shows. **Edit this file to update availability.** |
+| `data/sessions.json` | Fallback sessions for the calendar, used only if the Google Sheet is not set up or cannot be loaded |
 | `contact.html` | Enquiry form |
 | `cancel.html` | Cancellation / change form, emailed like the enquiry form. Link it in confirmation messages, pre-filled: `cancel.html?experience=boat&date=2026-12-20` |
 | `legal-notice.html`, `privacy.html` | **Draft templates**, must be reviewed before launch |
@@ -51,22 +51,32 @@ python3 -m http.server 8080      # then open http://localhost:8080
 7. **Search:** every page currently has `<meta name="robots" content="noindex">` so the demo is not listed on Google. Remove it from all pages at launch, then add a `sitemap.xml` and `robots.txt` once the domain is final, and create a Google Business Profile.
 8. **Languages:** the site is English only. A Spanish version can be added as copies of the pages under `/es/`.
 
-## Updating the availability calendar
+## Updating the availability calendar (Google Sheet)
 
-`data/sessions.json` lists the sessions. One entry per session:
+The calendar reads a Google Sheet, so updating availability means editing a spreadsheet: no code, no database.
+It shows only future sessions; past rows are ignored, so you never need to delete them.
 
-```json
-{ "date": "2026-12-19", "time": "18:30", "experience": "boat", "title": "Sunset sail from La Marina", "capacity": 10, "booked": 5 }
-```
+**One-time setup**
+1. Create a Google Sheet with a tab called `Calendar`. Import `activevalencia-ops/calendar-sheet-template.csv`
+   (File > Import > Upload > "Replace current sheet") to get the columns:
+   `date, time, experience, title, capacity, booked`.
+2. File > Share > **Publish to web**. Under "Link", choose **only the `Calendar` tab** (not "Entire document") and
+   **Comma-separated values (.csv)**. Click Publish and copy the link.
+3. Paste the link into `SHEET_CSV_URL` at the top of `assets/calendar.js`, then commit and push.
 
-- `experience` is `padel`, `tapas`, `boat` or `surf`. Free spots are `capacity - booked`, shown as free (3 or more), last spots (1-2) or full.
-- Replace the sample `inDays` entries with real `date` values, and delete the `"sample": true` line, otherwise the page says it shows examples.
-- **The file is public.** Never put names or contact details in it: only counts.
+**Day to day:** add a row per session and update `booked` as reservations are confirmed. The site picks up changes
+within about 5 minutes (Google refreshes published sheets on its own schedule).
+
+- `date`: `31/12/2026` or `2026-12-31`. `time`: `19:00`. `experience`: `padel`, `tapas`, `boat` (or `barco`) or `surf`.
+- Free spots are `capacity - booked`, shown as free (3 or more), last spots (1-2) or full.
+- **The published tab is public.** Anyone can open the CSV link. Keep names, emails and phone numbers in a different
+  tab (for example the requests sheet) and never publish that one. Tip: `booked` can be a formula that adds up
+  the group sizes of confirmed requests in the private tab (built from `requests-sheet-template.csv`), e.g.
+  `=SUMIFS(Requests!G:G;Requests!E:E;C2;Requests!F:F;A2;Requests!M:M;"Confirmed")` (experience in E, preferred date in F,
+  group size in G, status in M).
+- If the sheet link is empty or Google is unreachable, the calendar falls back to `data/sessions.json` (sample data,
+  which makes the page show a "sample data" note).
 - Spots are updated by hand, so they can go stale. If two people request the last spot, whoever confirms first gets it.
-  An automatic count needs a booking tool (for example Cal.com, Bokun or Regiondo) or a Google Sheet feeding the page.
-- **Business model:** a calendar of dated sessions with limited spots means she organises group sessions, not only
-  recommends venues. That is closer to Model B (see step 5 above), so check the registration and insurance position
-  with Turisme Comunitat Valenciana or a gestor before offering fixed sessions to the public.
 
 ## Confirmation email with a cancel link
 

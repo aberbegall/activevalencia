@@ -1,5 +1,10 @@
-// Public availability calendar. Reads data/sessions.json and shows only counts: no names, no personal data.
+// Public availability calendar. Shows only counts: no names, no personal data.
+// Source: a Google Sheet tab published as CSV (SHEET_CSV_URL). If that is empty or fails, data/sessions.json.
 (function () {
+  // Google Sheets > File > Share > Publish to web > choose ONLY the calendar tab > "Comma-separated values (.csv)".
+  // Paste the link here. Columns (first row): date, time, experience, title, capacity, booked
+  var SHEET_CSV_URL = "";
+
   var root = document.getElementById("calendar");
   if (!root) return;
 
@@ -43,8 +48,62 @@
       var capacity = Number(s.capacity), booked = Number(s.booked) || 0;
       return { date: date, time: s.time || "", experience: s.experience, title: s.title || "", capacity: capacity, booked: booked, free: Math.max(0, capacity - booked) };
     }).filter(function (s) {
-      return /^\d{4}-\d{2}-\d{2}$/.test(s.date || "") && EXPERIENCES[s.experience] && s.capacity > 0;
+      return /^\d{4}-\d{2}-\d{2}$/.test(s.date || "") && s.date >= iso(today) && EXPERIENCES[s.experience] && s.capacity > 0;
     }).sort(function (a, b) { return (a.date + a.time).localeCompare(b.date + b.time); });
+  }
+
+  // Minimal CSV parser (handles quotes, commas and line breaks inside quotes).
+  function parseCSV(text) {
+    var rows = [], row = [], field = "", q = false;
+    for (var i = 0; i < text.length; i++) {
+      var c = text[i];
+      if (q) {
+        if (c === '"' && text[i + 1] === '"') { field += '"'; i++; }
+        else if (c === '"') q = false;
+        else field += c;
+      } else if (c === '"') q = true;
+      else if (c === ",") { row.push(field); field = ""; }
+      else if (c === "\n" || c === "\r") {
+        if (c === "\r" && text[i + 1] === "\n") i++;
+        row.push(field); rows.push(row); row = []; field = "";
+      } else field += c;
+    }
+    if (field || row.length) { row.push(field); rows.push(row); }
+    return rows;
+  }
+
+  var ALIASES = { padel: "padel", "padel social": "padel", "pádel": "padel", tapas: "tapas", "tapas tour": "tapas",
+    boat: "boat", "boat trip": "boat", barco: "boat", surf: "surf", "surf lesson": "surf" };
+
+  // Accepts 2026-12-31, 31/12/2026 or 31-12-2026 (how Spanish-locale sheets show dates).
+  function sheetDate(v) {
+    v = (v || "").trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(v)) return v;
+    var m = v.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/);
+    return m ? m[3] + "-" + pad(+m[2]) + "-" + pad(+m[1]) : "";
+  }
+
+  function fromSheet(text) {
+    var rows = parseCSV(text).filter(function (r) { return r.join("").trim(); });
+    if (rows.length < 1) return { sessions: [] };
+    var head = rows[0].map(function (h) { return h.trim().toLowerCase(); });
+    function col(r, name) { var i = head.indexOf(name); return i < 0 ? "" : (r[i] || "").trim(); }
+    return { sessions: rows.slice(1).map(function (r) {
+      return { date: sheetDate(col(r, "date")), time: col(r, "time"), experience: ALIASES[col(r, "experience").toLowerCase()] || "",
+        title: col(r, "title"), capacity: col(r, "capacity"), booked: col(r, "booked") };
+    }) };
+  }
+
+  function load() {
+    var json = function () {
+      return fetch("data/sessions.json", { cache: "no-store" })
+        .then(function (r) { if (!r.ok) throw new Error("status " + r.status); return r.json(); });
+    };
+    if (!SHEET_CSV_URL) return json();
+    return fetch(SHEET_CSV_URL, { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("status " + r.status); return r.text(); })
+      .then(fromSheet)
+      .catch(json);
   }
 
   function visible() {
@@ -174,8 +233,7 @@
     }
   });
 
-  fetch("data/sessions.json", { cache: "no-store" })
-    .then(function (r) { if (!r.ok) throw new Error("status " + r.status); return r.json(); })
+  load()
     .then(function (raw) {
       state.sessions = normalise(raw);
       els.sample.hidden = !raw.sample;
